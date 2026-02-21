@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Doctors</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2>Doctors List</h2>
+
+<table border="1" cellpadding="10">
+  <tr>
+    <th>Name</th>
+    <th>Department</th>
+  </tr>
+  {% for d in doctors %}
+  <tr>
+    <td>{{ d["name"] }}</td>
+    <td>{{ d["department"] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<br>
+<a href="/admin">⬅ Back to Admin</a>
+
+</body>
+</html>

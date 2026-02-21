@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Doctor Dashboard</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2>Doctor Dashboard</h2>
+
+{% for a in appointments %}
+<div class="card">
+  <b>Patient:</b> {{ a["patient"] }} <br>
+  <b>Date:</b> {{ a["date"] }} <br>
+  <b>Symptoms:</b> {{ a["symptoms"] }}
+
+  <form action="/prescribe" method="post">
+    <input type="hidden" name="patient" value="{{ a['patient'] }}">
+    <input type="hidden" name="doctor" value="{{ a['doctor'] }}">
+    <input name="diagnosis" placeholder="Diagnosis" required><br>
+    <input name="medicine" placeholder="Medicine" required><br>
+    <button>Submit Prescription</button>
+  </form>
+</div>
+{% endfor %}
+
+</body>
+</html>

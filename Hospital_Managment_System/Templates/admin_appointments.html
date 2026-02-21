@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Appointments</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2>All Appointments</h2>
+
+<table border="1" cellpadding="10">
+  <tr>
+    <th>Patient</th>
+    <th>Doctor</th>
+    <th>Date</th>
+    <th>Symptoms</th>
+    <th>Status</th>
+  </tr>
+  {% for a in appointments %}
+  <tr>
+    <td>{{ a["patient"] }}</td>
+    <td>{{ a["doctor"] }}</td>
+    <td>{{ a["date"] }}</td>
+    <td>{{ a["symptoms"] }}</td>
+    <td>{{ a["status"] }}</td>
+  </tr>
+  {% endfor %}
+</table>
+
+<br>
+<a href="/admin">⬅ Back to Admin</a>
+
+</body>
+</html>

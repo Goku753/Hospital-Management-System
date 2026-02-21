@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Patient Panel</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h2>Book Appointment</h2>
+
+<form action="/book" method="post">
+
+<select name="doctor" required>
+  {% for d in doctors %}
+  <option value="{{ d['name'] }}">{{ d["name"] }}</option>
+  {% endfor %}
+</select><br><br>
+
+<input type="date" name="date" required><br><br>
+
+<input name="symptoms" placeholder="Symptoms" required><br><br>
+
+<button type="submit">Book</button>
+</form>
+
+
+<hr>
+
+<h3>Your Prescriptions</h3>
+
+{% for r in records %}
+<p>
+<b>Date:</b> {{ r["date"] }} |
+<b>Doctor:</b> {{ r["doctor"] }} |
+<b>Diagnosis:</b> {{ r["diagnosis"] }} |
+<b>Medicine:</b> {{ r["medicine"] }}
+</p>
+{% endfor %}
+
+</body>
+</html>
